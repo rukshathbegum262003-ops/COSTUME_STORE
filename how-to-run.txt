@@ -1,0 +1,97 @@
+open powershell in administrator mode
+step 1:
+cd D:\COSTUME_STORE
+
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+
+
+
+step 2:
+python.exe -m pip install --upgrade pip
+
+pip install -r requirements.txt
+
+
+
+step 3:
+Copy-Item .env.example .env
+notepad .env
+
+this will open env file in notepad
+
+
+
+step 4:
+python -c "import secrets; print(secrets.token_hex(32))"
+
+and copy that code to FLASK_SECRET_KEY in env
+and run the above command and copy that code to OTP_SECRET_KEY in env
+
+
+step 5:
+How to get your Test Mode credentials
+1. Open Razorpay Dashboard.
+2. Sign in to your own account.
+3. Switch to Test Mode.
+4. Open Account & Settings or the API Keys section.
+5. Generate a Test Key.
+6. Copy the Key ID and Key Secret.
+enter them here
+RAZORPAY_MODE=test
+RAZORPAY_KEY_ID=rzp_test_your_key_id
+RAZORPAY_KEY_SECRET=your_test_key_secret
+
+
+step 6:
+Prepare your Gmail account
+1. Open Google Account.
+2. Sign in to your Gmail account.
+3. Enable 2-Step Verification.
+4. Open Google App Passwords.
+5. Generate an App Password.
+6. Copy the generated password.
+Configure SMTP variables
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USE_TLS=True
+MAIL_USE_SSL=False
+MAIL_USERNAME=yourstore@gmail.com(Your Gmail address)
+MAIL_PASSWORD=your_16_character_app_password(Your Gmail App Password)
+MAIL_DEFAULT_SENDER=yourstore@gmail.com(Your Gmail address)
+MAIL_ENABLED=True
+MAIL_ADMIN_NOTIFICATION_EMAIL=yourstore@gmail.com(Email receiving new-order alerts)
+
+
+step 7:
+create new admin with all details using this command
+python scripts/create_admin.py
+
+step 8:
+python run.py
+
+
+
+
+
+
+running this again:
+cd D:\COSTUME_STORE
+
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+
+python run.py
+
+open with
+http://127.0.0.1:5000/
+
+admin login details:
+e-mail-id: admin@localhost
+password: Admin@123
+
+user details:
+e-mail-id: 675.maverick@gmail.com
+password: Maverick@123

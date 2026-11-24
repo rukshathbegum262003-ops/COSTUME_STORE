@@ -1,0 +1,37 @@
+# Environment & Secrets (Never commit actual credentials or secrets)
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Temporary, Test & Journal Database files
+*.db-journal
+*.db-wal
+*.db-shm
+*.tmp
+*.log
+tests/*.db
+antigravity_files/temporary/
+
+# Archives & IDE Configurations
+*.zip
+*.tar.gz
+.vscode/
+.idea/
+# Local SQLite database
+instance/*.db
+# Uploaded product images
+static/uploads/products/

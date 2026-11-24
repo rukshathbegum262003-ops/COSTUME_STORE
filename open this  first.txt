@@ -1,0 +1,37 @@
+step 1:
+open powershell in administrator mode
+
+step 2:
+cd D:\COSTUME_STORE
+
+step 3:
+python -m venv .venv
+
+step 4:
+.\.venv\Scripts\Activate.ps1
+
+step 5:
+python.exe -m pip install --upgrade pip
+
+step 6:
+pip install -r requirements.txt
+
+step 7:
+python run.py
+
+
+open with
+http://127.0.0.1:5000/
+
+admin login details:
+e-mail-id: admin@localhost
+password: Admin@123
+
+
+
+running this again:
+cd D:\COSTUME_STORE
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python run.py
+
