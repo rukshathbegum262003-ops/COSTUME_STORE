@@ -1,0 +1,71 @@
+# =============================================================================
+# COSTUME STORE — Continuous Integration (Flask app checks)
+# =============================================================================
+# Runs on every push / pull request:
+#   * Installs Python dependencies
+#   * Byte-compiles all Python files (catches syntax errors)
+#   * Verifies the Flask app imports cleanly
+#   * Runs the unittest suite when a `tests/` folder is present
+#
+# This workflow does NOT deploy anything. Deployment is handled by
+# `pages.yml` (static preview → GitHub Pages) and, for the full Flask
+# backend, by your Python host (Render / Railway / VPS — see DEPLOYMENT.md).
+# =============================================================================
+
+name: CI — Flask checks
+
+on:
+  push:
+    branches: ["master"]
+  pull_request:
+    branches: ["master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Byte-compile all Python files
+        run: python -m compileall -q app.py config.py models.py run.py email_service.py sales_service.py india_locations.py scripts
+
+      - name: Verify Flask app imports
+        # FLASK_ENV=testing uses TestingConfig (ephemeral secret + in-memory
+        # DB) so the import check needs no real secrets. The app refuses to
+        # start without a 32+ char FLASK_SECRET_KEY in dev/production.
+        env:
+          FLASK_ENV: testing
+        run: |
+          python -c "from app import app; print('Flask app OK:', app.name); print('Routes:', len(list(app.url_map.iter_rules())))"
+
+      - name: Run tests (if present)
+        env:
+          FLASK_ENV: testing
+        run: |
+          if [ -d tests ]; then
+            python -m unittest discover tests -v
+          else
+            echo "No tests/ folder in this repo — skipping test run."
+          fi

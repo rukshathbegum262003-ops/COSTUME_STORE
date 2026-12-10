@@ -1,0 +1,86 @@
+# =============================================================================
+# COSTUME STORE — Deploy static storefront preview to GitHub Pages
+# =============================================================================
+# IMPORTANT — READ THIS FIRST
+# -----------------------------------------------------------------------------
+# This repository is a Flask (Python) application. GitHub Pages can only host
+# STATIC files (HTML/CSS/JS/images). It CANNOT run Python, Flask, SQLite,
+# logins, cart/checkout, Razorpay, or the admin panel.
+#
+# What this workflow does:
+#   * Builds a static preview site from `pages/index.html` + `static/`
+#     (the real CSS and catalogue images) and publishes it to GitHub Pages.
+#   * The preview shows the catalogue, categories and how to run the app.
+#
+# What it does NOT do:
+#   * It does not run the Flask backend. For the full working store
+#     (cart, checkout, login, admin, payments) deploy the Flask app to a
+#     Python host such as Render, Railway, Fly.io or a VPS — see
+#     DEPLOYMENT.md in the repo root.
+#
+# One-time setup (required before the first successful run):
+#   1. Merge this workflow to the default branch (`master`).
+#   2. GitHub repo → Settings → Pages → Build and deployment →
+#      Source: "GitHub Actions". (The `configure-pages` step below also
+#      enables this automatically when the workflow runs from `master`.)
+#   3. After the run finishes, your site is live at:
+#      https://rukshathbegum262003-ops.github.io/COSTUME_STORE/
+#
+# Triggers: every push to `master`, plus manual "Run workflow" in the
+# Actions tab.
+# =============================================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["master"]
+  workflow_dispatch:
+
+# Allow this workflow to deploy to GitHub Pages and read the repo.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment; cancel in-progress runs on new pushes.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          # Static preview landing page (standalone HTML, no Jinja/Flask)
+          cp pages/index.html _site/index.html
+          cp pages/404.html _site/404.html
+          # Real store CSS/JS/images so the preview looks like the store
+          cp -r static _site/static
+          # Tell GitHub Pages to serve files as-is (no Jekyll processing)
+          touch _site/.nojekyll
+          echo "Built _site:"
+          find _site -maxdepth 2 -type f | sort | head -n 50
+          du -sh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
