@@ -3,12 +3,7 @@ import re
 from datetime import timedelta
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-# Keep any runtime-created files out of Vercel's read-only deployment bundle.
-INSTANCE_DIR = (
-    os.path.join(os.environ.get('TMPDIR', '/tmp'), 'costume-store')
-    if os.environ.get('VERCEL')
-    else os.path.join(BASE_DIR, 'instance')
-)
+INSTANCE_DIR = os.path.join(BASE_DIR, 'instance')
 os.makedirs(INSTANCE_DIR, exist_ok=True)
 DEFAULT_SQLITE_DB = os.path.join(INSTANCE_DIR, 'costume_store.db').replace('\\', '/')
 DEFAULT_SQLITE_URI = f"sqlite:///{DEFAULT_SQLITE_DB}"
@@ -49,14 +44,7 @@ class Config:
 
     # Uploads & File Management
     MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16 MB max upload
-    # Vercel's function bundle is read-only. Its /tmp directory is writable but
-    # ephemeral, so uploads survive only for the lifetime of that function
-    # instance; production deployments needing persistent uploads should use
-    # object storage.
-    if os.environ.get('VERCEL'):
-        UPLOAD_FOLDER = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'costume-store-uploads')
-    else:
-        UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'uploads', 'products')
+    UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'uploads', 'products')
     ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp', 'gif'}
 
     # Session Configuration
@@ -180,16 +168,10 @@ class TestingConfig(Config):
 
 
 def get_config():
-    """Select appropriate configuration class based on environment.
-
-    Vercel is treated as production even if FLASK_ENV was not explicitly set,
-    so missing PostgreSQL/secrets fail fast with actionable validation errors
-    rather than silently falling back to ephemeral SQLite.
-    """
+    """Select appropriate configuration class based on environment."""
     env = os.environ.get('FLASK_ENV', '').lower()
     is_render = bool(os.environ.get('RENDER'))
-    is_vercel = bool(os.environ.get('VERCEL'))
-    if env == 'production' or is_render or is_vercel:
+    if env == 'production' or is_render:
         ProductionConfig.validate()
         return ProductionConfig
     elif env == 'testing':
