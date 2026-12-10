@@ -3,11 +3,7 @@
   "buildCommand": "mkdir -p public/static && cp -R static/. public/static/",
   "functions": {
     "api/index.py": {
-      "includeFiles": [
-        "templates/**",
-        "seed_costume_data.py",
-        "scripts/seed_database.py"
-      ],
+      "includeFiles": "**/*.{py,html}",
       "maxDuration": 60
     }
   },
