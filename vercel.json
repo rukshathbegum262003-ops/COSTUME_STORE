@@ -1,16 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "mkdir -p public/static && cp -R static/. public/static/",
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "**/*.{py,html}",
-      "maxDuration": 60
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api"
-    }
-  ]
+  "buildCommand": "rm -rf _site && mkdir -p _site && cp pages/index.html _site/index.html && cp pages/404.html _site/404.html && cp -R static _site/static && touch _site/.nojekyll",
+  "outputDirectory": "_site"
 }
