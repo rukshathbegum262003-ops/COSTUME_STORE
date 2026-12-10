@@ -168,6 +168,6 @@ All required academic documents, IEEE 830 specifications, database schemas, manu
 |---|---|---|
 | **GitHub Pages** — static storefront preview (`pages/index.html` + `static/`) | [`.github/workflows/pages.yml`](.github/workflows/pages.yml) | `https://rukshathbegum262003-ops.github.io/COSTUME_STORE/` |
 | **CI checks** — install deps, compile, import Flask app, run tests | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | — (Actions tab) |
-| **Full Flask store** — cart, checkout, login, admin, Razorpay | Run locally (`python run.py`) or deploy to Render / Railway / VPS | Your Python host URL |
+| **Full Flask store** — cart, checkout, login, admin, Razorpay | Run locally (`python run.py`) or deploy to Render / Railway / Vercel / VPS | Your Python host URL |
 
 **To publish the Pages preview:** merge to `master`, set **Settings → Pages → Source: GitHub Actions**, then run **Actions → Deploy to GitHub Pages**. Every push to `master` re-deploys automatically.
