@@ -1,0 +1,75 @@
+{% block extra_js %}
+
+<!-- India State, District and PIN Code Data -->
+<script src="{{ url_for('static', filename='js/india_locations.js') }}"></script>
+
+<!-- Registration Form Data -->
+<div
+    id="registerPageData"
+    data-pre-state="{{ form_data.state if form_data else '' }}"
+    data-pre-city="{{ form_data.city if form_data else '' }}"
+    data-pre-pincode="{{ form_data.pincode if form_data else '' }}"
+    hidden>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // Get previously entered form values safely
+    const pageData = document.getElementById('registerPageData');
+
+    const preState = pageData ? pageData.dataset.preState : '';
+    const preCity = pageData ? pageData.dataset.preCity : '';
+    const prePincode = pageData ? pageData.dataset.prePincode : '';
+
+    // Initialize Indian State, District and PIN Code selectors
+    if (typeof window.initIndiaLocationSelectors === 'function') {
+        window.initIndiaLocationSelectors(
+            'stateSelect',
+            'districtSelect',
+            preState,
+            preCity,
+            'regPincode',
+            prePincode,
+            'regPincodeSearch'
+        );
+    }
+
+    // Name validation
+    if (typeof window.setupNameValidation === 'function') {
+        window.setupNameValidation(
+            'regName',
+            'regNameFeedback'
+        );
+    }
+
+    // Email validation
+    if (typeof window.setupEmailValidation === 'function') {
+        window.setupEmailValidation(
+            'regEmail',
+            'regEmailFeedback'
+        );
+    }
+
+    // Delivery address validation
+    if (typeof window.setupAddressValidation === 'function') {
+        window.setupAddressValidation(
+            'regStreetAddress',
+            'regAddressFeedback'
+        );
+    }
+
+    // Live password and confirm password validation
+    if (typeof window.setupLivePasswordValidation === 'function') {
+        window.setupLivePasswordValidation(
+            'regPassword',
+            'regConfirmPassword',
+            'regPasswordValidationBox'
+        );
+    }
+
+});
+
+</script>
+
+{% endblock %}
