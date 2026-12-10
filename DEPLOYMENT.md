@@ -81,6 +81,21 @@ GitHub Pages **cannot** host this option — you need a host that runs Python.
 
 **Railway / Fly.io / VPS:** same idea — install `requirements.txt`, set the env vars above, run `gunicorn app:app`. The app already binds `0.0.0.0:$PORT` when run via `app.py` / `run.py` logic.
 
+### Option C — Deploy the full Flask app to Vercel
+
+This repo includes `api/index.py` as Vercel's WSGI entrypoint and `vercel.json` for routing. Vercel's function filesystem is read-only, so the build copies storefront assets into its static output and uploads use `/tmp` (temporary only).
+
+1. In Vercel, import this GitHub repository and leave **Root Directory** at the repository root.
+2. Set these **Project → Settings → Environment Variables** for the environments you use (Production, and Preview if needed):
+   - `FLASK_SECRET_KEY` — strong random value, at least 32 characters (generate with `python -c "import secrets; print(secrets.token_hex(32))"`).
+   - `DATABASE_URL` — PostgreSQL URL from a persistent hosted database. Vercel's function storage is not persistent; SQLite is not supported in production.
+   - `OTP_SECRET_KEY` — strong random value for OTP signing.
+   - `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` — initial admin provisioning credentials.
+   - Optional: payment and email variables from `.env.example`.
+3. Redeploy the latest commit. `/health` should return JSON with `status: healthy`.
+
+The app now treats Vercel as production automatically. If required variables are missing or invalid, startup deliberately fails with a specific configuration error; inspect **Vercel → Deployments → latest → Functions → Runtime Logs** for it. Product uploads written to `/tmp` are ephemeral; use durable object storage before relying on uploads in production.
+
 ---
 
 ## 3. CI — automatic checks (GitHub Actions)
@@ -106,4 +121,5 @@ View results under **GitHub repo → Actions**.
 | Workflow never runs | It only triggers on `master`. Merge your branch to `master` first, or use **Actions → Run workflow**. |
 | Images broken on Pages | Paths must be **relative** (`static/...`, not `/static/...`) — the preview page already does this. Don't use absolute `/static/...` links. |
 | Flask app won't start on Render | Check **Logs**; usually a missing `FLASK_SECRET_KEY` / `ADMIN_*` env var. |
-| Data disappears after redeploy | You're on SQLite (ephemeral). Set `DATABASE_URL` to Postgres. |
+| Vercel shows `FUNCTION_INVOCATION_FAILED` | Check **Deployments → latest → Functions → Runtime Logs** for the underlying exception; confirm `FLASK_SECRET_KEY`, PostgreSQL `DATABASE_URL`, and `OTP_SECRET_KEY` are configured, then redeploy. |
+| Data disappears after redeploy | Use a persistent PostgreSQL `DATABASE_URL`; serverless/local SQLite and Vercel `/tmp` uploads are ephemeral. |

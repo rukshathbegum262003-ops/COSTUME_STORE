@@ -48,8 +48,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Byte-compile all Python files
-        run: python -m compileall -q app.py config.py models.py run.py email_service.py sales_service.py india_locations.py scripts
+      - name: Validate Vercel config and byte-compile Python files
+        run: |
+          python -m json.tool vercel.json >/dev/null
+          python -m compileall -q app.py config.py models.py run.py email_service.py sales_service.py india_locations.py api scripts
 
       - name: Verify Flask app imports
         # FLASK_ENV=testing uses TestingConfig (ephemeral secret + in-memory
@@ -58,7 +60,7 @@ jobs:
         env:
           FLASK_ENV: testing
         run: |
-          python -c "from app import app; print('Flask app OK:', app.name); print('Routes:', len(list(app.url_map.iter_rules())))"
+          python -c "from api.index import app; print('Vercel Flask app OK:', app.name); print('Routes:', len(list(app.url_map.iter_rules())))"
 
       - name: Run tests (if present)
         env:
