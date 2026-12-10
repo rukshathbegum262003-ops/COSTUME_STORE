@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COSTUME STORE | Authentic Indian Traditional Wear, Sarees, Sherwanis &amp; Festive Costumes</title>
-  <meta name="description" content="COSTUME STORE — Authentic Indian traditional ethnic wear. Kanchipuram & Banarasi silk sarees, sherwanis, lehengas, kids ethnic wear and festival costumes. Static preview hosted on GitHub Pages; full store runs on Flask.">
+  <meta name="description" content="COSTUME STORE — Authentic Indian traditional ethnic wear. Kanchipuram & Banarasi silk sarees, sherwanis, lehengas, kids ethnic wear and festival costumes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -41,11 +41,6 @@
     .prod-card h3{font-size:1rem;margin-bottom:4px}
     .prod-card p{font-size:.85rem;color:var(--text-muted)}
     .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);background:var(--secondary);padding:3px 10px;border-radius:9999px;margin-bottom:8px}
-    .notice{background:#FFF8E6;border:1px solid #E8D9A8;border-radius:14px;padding:20px 22px;margin:28px 0}
-    .notice h3{font-size:1.05rem;margin-bottom:8px}
-    .notice p,.notice li{font-size:.92rem;color:#5c4a12}
-    .notice ul{margin:8px 0 0 18px}
-    .code{background:#1E1E1E;color:#F4EFE6;border-radius:12px;padding:16px 18px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;overflow-x:auto;margin-top:12px}
     .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
     .feature{background:#fff;border:1px solid var(--border-color);border-radius:16px;padding:22px}
     .feature i{font-size:1.5rem;color:var(--accent);margin-bottom:10px}
@@ -69,7 +64,6 @@
         <a href="#categories">Categories</a>
         <a href="#featured">Featured</a>
         <a href="#features">Why Us</a>
-        <a href="#run">Run Full Store</a>
       </nav>
       <a class="btn btn-accent" href="https://github.com/rukshathbegum262003-ops/COSTUME_STORE" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
     </div>
@@ -83,7 +77,6 @@
         <p>Handcrafted Kanchipuram and Banarasi pure silk sarees, regal groom sherwanis, festive bridal lehengas, South Indian veshtis, kids' pattu pavadais, and authentic classical dance costumes.</p>
         <div class="btn-row">
           <a href="#featured" class="btn btn-accent btn-lg"><i class="fas fa-shopping-bag"></i> Explore Catalogue</a>
-          <a href="#run" class="btn btn-outline btn-lg" style="border-color:#fff;color:#fff">Run Full Store (Flask)</a>
         </div>
       </div>
       <div class="hero-img">
@@ -114,7 +107,7 @@
 
   <section class="section wrap" id="featured" style="background:#fff;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)">
     <h2>Featured Products</h2>
-    <p class="sub">A preview of the live catalogue. Prices, sizes, cart and checkout run in the full Flask app.</p>
+    <p class="sub">Explore a curated selection from our women's, men's, kids' and festival collections.</p>
     <div class="prod-grid">
       <article class="prod-card"><img src="static/images/products/women/kanchipuram-silk-saree-01.jpg" alt="Kanchipuram Silk Saree" onerror="this.src='static/images/placeholder-costume.jpg'"><div class="body"><span class="tag">Women</span><h3>Kanchipuram Silk Saree</h3><p>Pure Mulberry Silk · Real Zari Borders</p></div></article>
       <article class="prod-card"><img src="static/images/products/women/banarasi-saree-01.jpg" alt="Banarasi Saree" onerror="this.src='static/images/placeholder-costume.jpg'"><div class="body"><span class="tag">Women</span><h3>Banarasi Silk Saree</h3><p>Handloom Brocade · Heritage Weave</p></div></article>
@@ -137,21 +130,12 @@
       <div class="feature"><i class="fas fa-chart-line"></i><h3>Admin Sales Dashboard</h3><p>KPI cards, Chart.js trends, inventory health and PDF / Excel / CSV exports.</p></div>
     </div>
 
-    <div class="notice" id="run">
-      <h3>⚠️ About this GitHub Pages site — please read</h3>
-      <p>This page is a <strong>static preview</strong> hosted on GitHub Pages. GitHub Pages cannot run Python, so the live cart, checkout, login, admin panel and payments do <strong>not</strong> work here.</p>
-      <ul>
-        <li><strong>To use the full store</strong> (cart, checkout, admin, Razorpay): run the Flask app locally or deploy it to a Python host (Render / Railway / VPS). See <a href="https://github.com/rukshathbegum262003-ops/COSTUME_STORE/blob/master/DEPLOYMENT.md" target="_blank" rel="noopener">DEPLOYMENT.md</a>.</li>
-        <li><strong>To run locally:</strong></li>
-      </ul>
-      <div class="code">pip install -r requirements.txt<br>cp .env.example .env&nbsp;&nbsp;# then set FLASK_SECRET_KEY + ADMIN_*<br>python run.py&nbsp;&nbsp;# → http://127.0.0.1:5000/</div>
-    </div>
   </section>
 
   <footer>
     <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
       <div><strong>COSTUME STORE</strong> — Authentic Indian Traditional Wear</div>
-      <div>Static preview via <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> · Full app: Flask + SQLite/PostgreSQL · <a href="https://github.com/rukshathbegum262003-ops/COSTUME_STORE" target="_blank" rel="noopener">Source on GitHub</a></div>
+      <div><a href="https://github.com/rukshathbegum262003-ops/COSTUME_STORE" target="_blank" rel="noopener">Visit us on GitHub</a></div>
     </div>
   </footer>
 
